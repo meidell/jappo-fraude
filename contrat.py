@@ -10,7 +10,7 @@ class Operation(BaseModel):
 
     date_heure: str
     type_operation: Literal["envoi", "paiement_marchand", "retrait", "depot"]
-    montant_fcfa: int = Field(ge=0, le=5_000_000)
+    montant_fcfa: int = Field(gt=0, le=5_000_000)
     solde_avant_fcfa: int = Field(ge=0, le=50_000_000)
     anciennete_compte_jours: int = Field(ge=0, le=50_000)
     nb_operations_24h: int = Field(ge=0, le=1_000)
